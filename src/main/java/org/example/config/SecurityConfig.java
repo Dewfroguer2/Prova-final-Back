@@ -34,8 +34,9 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(requests -> requests
-                        .requestMatchers(HttpMethod.GET, "/avaliacoes").hasAuthority("read:avaliacoes")
-                        .requestMatchers(HttpMethod.POST, "/avaliacoes").hasAuthority("create:avaliacoes")
+                        .requestMatchers(HttpMethod.GET, "/artigos").hasAuthority("read:artigos")
+                        .requestMatchers(HttpMethod.POST, "/artigos").hasAuthority("create:artigos")
+                        .requestMatchers(HttpMethod.DELETE, "/artigos/{id}").hasAuthority("delete:artigos")
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)));
         return http.build();

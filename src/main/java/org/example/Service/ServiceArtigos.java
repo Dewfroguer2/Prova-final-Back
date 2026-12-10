@@ -1,8 +1,11 @@
 package org.example.Service;
 
 import org.example.entity.Artigos;
+import org.example.controller.NovoArtigo;
 import org.example.repository.RepositoryAritigos;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -12,22 +15,22 @@ public class ServiceArtigos {
 
     public ServiceArtigos(RepositoryAritigos repository) { repositoryAritigos = repository;}
 
-    public List<Artigos> ListarAtigos(){
-        List<Artigos> lista = repositoryAritigos.findAll();
-        return lista;
+    public List<Artigos> listar(){
+        return repositoryAritigos.findAll();
     }
 
-    public void DeleteArtigos(Long id) {
-        Artigos artigo = repositoryAritigos.getReferenceById(id);
+    public void deletar(Long id) {
+        Artigos artigo = repositoryAritigos.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Artigo não encontrado"));
         repositoryAritigos.delete(artigo);
     }
 
-    public Artigos cria(Artigos dados, String emailcriador ){
+    public Artigos criar(NovoArtigo dados, String emailCriador){
         Artigos newArtigo = new Artigos();
-        newArtigo.setDescricao(dados.getDescricao());
-        newArtigo.setEmail(emailcriador);
-        newArtigo.setPrioridade(dados.getPrioridade());
-        newArtigo.setTitulos(dados.getTitulos());
+        newArtigo.setDescricao(dados.descricao());
+        newArtigo.setEmail(emailCriador);
+        newArtigo.setPrioridade(dados.prioridade());
+        newArtigo.setTitulos(dados.titulos());
         return repositoryAritigos.save(newArtigo);
     }
 }

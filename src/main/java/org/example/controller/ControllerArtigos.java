@@ -13,28 +13,30 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @RestController
-@RequestMapping
+@RequestMapping("/artigos")
 public class ControllerArtigos {
     private final ServiceArtigos service;
     private final String emailClaim;
 
-    public ControllerArtigos(ServiceArtigos service, @Value("@{auth.audience") String audience){
+    public ControllerArtigos(ServiceArtigos service, @Value("${auth0.audience}") String audience){
         this.service = service;
         this.emailClaim = audience + "/email";
     }
 
     @PostMapping
-    public Artigos criar(@Valid @RequestBody Artigos artigo, @AuthenticationPrincipal Jwt jwt){
+    @ResponseStatus(HttpStatus.CREATED)
+    public Artigos criar(@Valid @RequestBody NovoArtigo artigo, @AuthenticationPrincipal Jwt jwt){
         String criador = jwt.getClaimAsString(emailClaim);
         if (criador == null || criador.isBlank()) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Token sem e-mail do avaliador");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Token sem e-mail do criador");
         }
-        return service.cria(artigo, criador);
+        return service.criar(artigo, criador);
     }
 
     @GetMapping
-    public List<Artigos> listar (){ return service.ListarAtigos();}
+    public List<Artigos> listar (){ return service.listar();}
 
-    @DeleteMapping
-    public void deletar(Long id){ service.DeleteArtigos(id);}
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletar(@PathVariable Long id){ service.deletar(id);}
 }

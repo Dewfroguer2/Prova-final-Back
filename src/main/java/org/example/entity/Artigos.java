@@ -2,12 +2,15 @@ package org.example.entity;
 
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Null;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -22,11 +25,15 @@ public class Artigos {
 
     @NotBlank
     @Size(max = 3000)
+    @Column(length = 3000)
     private String descricao;
 
-    @Null
+    @NotNull
+    @Min(0)
+    @Max(10)
     private Integer prioridade;
 
+    @NotBlank
     @Email
     private String email;
 
