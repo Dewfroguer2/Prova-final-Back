@@ -1,4 +1,4 @@
-name: prova-final-artigos
+name: prova-final-sub
 
 services:
   db:
@@ -18,7 +18,7 @@ services:
       retries: 10
 
   api:
-    image: artigos-api:latest
+    image: sub-api:latest
     restart: unless-stopped
     mem_limit: 512m
     depends_on:
