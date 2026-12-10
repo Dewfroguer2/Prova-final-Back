@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ec2-artigos-production
+  group: ec2-sub-production
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
         run: mvn -B package
 
       - name: Build Docker image
-        run: docker build -t artigos-api:latest .
+        run: docker build -t sub-api:latest .
 
       - name: Configure SSH
         env:
@@ -54,10 +54,10 @@ jobs:
           set -euo pipefail
           test -n "$EC2_HOST"
           test -n "$EC2_USER"
-          ssh -i ~/.ssh/deploy_key "$EC2_USER@$EC2_HOST" 'test -f /etc/artigos-api.env'
-          ssh -i ~/.ssh/deploy_key "$EC2_USER@$EC2_HOST" 'sudo install -d -m 755 -o "$USER" /opt/artigos-api'
-          scp -i ~/.ssh/deploy_key deploy/compose.yaml "$EC2_USER@$EC2_HOST:/opt/artigos-api/compose.yaml"
-          docker save artigos-api:latest | ssh -i ~/.ssh/deploy_key "$EC2_USER@$EC2_HOST" 'sudo docker load'
+          ssh -i ~/.ssh/deploy_key "$EC2_USER@$EC2_HOST" 'test -f /etc/sub-api.env'
+          ssh -i ~/.ssh/deploy_key "$EC2_USER@$EC2_HOST" 'sudo install -d -m 755 -o "$USER" /opt/sub-api'
+          scp -i ~/.ssh/deploy_key deploy/compose.yaml "$EC2_USER@$EC2_HOST:/opt/sub-api/compose.yaml"
+          docker save sub-api:latest | ssh -i ~/.ssh/deploy_key "$EC2_USER@$EC2_HOST" 'sudo docker load'
 
       - name: Deploy on EC2
         env:
@@ -67,10 +67,10 @@ jobs:
           set -euo pipefail
           ssh -i ~/.ssh/deploy_key "$EC2_USER@$EC2_HOST" \
             'set -eu
-             sudo docker compose --env-file /etc/artigos-api.env -f /opt/artigos-api/compose.yaml config --quiet
-             sudo docker compose --env-file /etc/artigos-api.env -f /opt/artigos-api/compose.yaml up -d --wait --wait-timeout 120 --force-recreate
+             sudo docker compose --env-file /etc/sub-api.env -f /opt/sub-api/compose.yaml config --quiet
+             sudo docker compose --env-file /etc/sub-api.env -f /opt/sub-api/compose.yaml up -d --wait --wait-timeout 120 --force-recreate
              for attempt in $(seq 1 30); do
-               status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://127.0.0.1/artigos || true)
+               status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://127.0.0.1/sub || true)
                if test "$status" = 401; then exit 0; fi
                sleep 2
              done

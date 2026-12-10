@@ -1,6 +1,6 @@
 package org.example;
 
-import org.example.repository.RepositoryAritigos;
+import org.example.repository.RepositoryEventos;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +30,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class ArtigosApiTest {
     @Autowired MockMvc mvc;
-    @Autowired RepositoryAritigos repository;
+    @Autowired
+    RepositoryEventos repository;
     @MockitoBean JwtDecoder decoder;
 
     @BeforeEach

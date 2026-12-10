@@ -12,9 +12,13 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
 
 @Entity
-public class Artigos {
+public class Eventos {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,16 +32,17 @@ public class Artigos {
     @Column(length = 3000)
     private String descricao;
 
-    @NotNull
-    @Min(0)
-    @Max(10)
-    private Integer prioridade;
+    @NotBlank
+    private LocalDate data;
+
+    @NotBlank
+    private String local;
 
     @NotBlank
     @Email
     private String email;
 
-    public Artigos() {}
+    public Eventos() {}
 
     public Long getId() {
         return id;
@@ -63,14 +68,6 @@ public class Artigos {
         this.email = email;
     }
 
-    public Integer getPrioridade() {
-        return prioridade;
-    }
-
-    public void setPrioridade(Integer prioridade) {
-        this.prioridade = prioridade;
-    }
-
     public String getTitulos() {
         return titulos;
     }
@@ -78,4 +75,12 @@ public class Artigos {
     public void setTitulos(String titulos) {
         this.titulos = titulos;
     }
+
+    public LocalDate getData() { return data; }
+
+    public void setData(LocalDate data) { this.data = data; }
+
+    public String getLocal() { return local; }
+
+    public void setLocal(String local) { this.local = local; }
 }
